@@ -126,7 +126,7 @@ document.querySelectorAll('[data-thumbnail-gallery]').forEach(gallery=>{
 })();
 
 // Show only artist-supplied Chinese, preserving an uninterrupted English default.
-document.querySelectorAll('[data-translation-toggle]').forEach(button=>{button.addEventListener('click',()=>{const block=button.closest('[data-translation-block]');const original=document.getElementById(button.getAttribute('aria-controls'));const expanded=button.getAttribute('aria-expanded')!=='true';const translated=button.dataset.translationKind==='translation';button.setAttribute('aria-expanded',String(expanded));original.hidden=!expanded;block.classList.toggle('translation-open',expanded);button.innerHTML=(expanded?'Hide Chinese':'Show Chinese')+(translated?'':' original')+' <span lang="zh-CN">'+(translated?'中文':'中文原文')+'</span>';});});
+document.querySelectorAll('[data-translation-toggle]').forEach(button=>{button.addEventListener('click',()=>{const block=button.closest('[data-translation-block]');const original=document.getElementById(button.getAttribute('aria-controls'));const expanded=button.getAttribute('aria-expanded')!=='true';const translated=button.dataset.translationKind==='translation';button.setAttribute('aria-expanded',String(expanded));original.hidden=!expanded;block.querySelectorAll('[data-article-chinese]').forEach(copy=>{copy.hidden=!expanded});block.classList.toggle('translation-open',expanded);button.innerHTML=(expanded?'Hide Chinese':'Show Chinese')+(translated?'':' original')+' <span lang="zh-CN">'+(translated?'中文':'中文原文')+'</span>';});});
 
 // Completed works: sound technology then pure acoustic; a final mixed ongoing section stays chronological.
 (()=>{
