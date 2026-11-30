@@ -1,2 +1,2 @@
 /* Reuse the approved PNG mask without embedding it twice in CSS. */
-.portrait-stage .portrait-person img{mask-image:url("danni-alpha-guide-v1.png");-webkit-mask-image:url("danni-alpha-guide-v1.png")}
+.portrait-stage .portrait-person img{mask-image:url("danni-mask-alpha-v2.png");-webkit-mask-image:url("danni-mask-alpha-v2.png")}
