@@ -132,7 +132,7 @@ document.querySelectorAll('[data-translation-toggle]').forEach(button=>{button.a
 (()=>{
  const filters=[...document.querySelectorAll('[data-work-filter]')],grid=document.getElementById('work-grid'),sort=document.querySelector('[data-work-sort]');
  if(!filters.length||!grid||!sort)return;
- const progress=document.querySelector('[data-work-progress]'),progressGrid=document.getElementById('work-progress-grid');
+ const progressGrid=document.getElementById('work-progress-grid');
  const works=[...document.querySelectorAll('#work .project')],status=document.querySelector('.filter-status');
  const titleOrder=new Intl.Collator('en',{sensitivity:'base',numeric:true});
  const compareTitle=(a,b)=>titleOrder.compare(a.dataset.title,b.dataset.title);
@@ -145,7 +145,6 @@ document.querySelectorAll('[data-translation-toggle]').forEach(button=>{button.a
  sort.value='created';applySort();sort.addEventListener('change',applySort);
  const updateCount=()=>{
   status.textContent=works.filter(work=>!work.hidden).length+' works';
-  if(progress)progress.hidden=![...progress.querySelectorAll('.project')].some(work=>!work.hidden);
   grid.hidden=![...grid.children].some(work=>!work.hidden);
  };
  filters.forEach(button=>button.addEventListener('click',()=>{
