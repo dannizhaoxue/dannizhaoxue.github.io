@@ -1,14 +1,39 @@
 /* Confirmed 2026-11-23. One reading system for every work and research page.
    Main artwork titles and artwork-specific accent colours remain independent.
    Canonical values are documented in 个人网站和作品集视频规范.md, section 19. */
+/* Shared type tokens. Artwork-specific rules may choose a face and colour, not a size. */
+:root{
+ --work-title-size:clamp(40px,6vw,76px);
+ --reading-copy-size:15px;
+ --reading-section-size:18px;
+ --reading-subheading-size:16px;
+ --reading-meta-size:14px;
+ --control-small-size:13px;
+ --publication-title-size:18px;
+ --publication-author-size:14px;
+ --publication-copy-size:14px;
+ --publication-meta-size:13px;
+ --publication-date-size:13px;
+ --paper-title-size:clamp(24px,2.2vw,30px);
+}
+@media(max-width:650px){
+ :root{
+  --publication-title-size:16px;
+  --publication-author-size:13px;
+  --publication-copy-size:13px;
+  --publication-meta-size:12.5px;
+  --publication-date-size:11.5px;
+  --paper-title-size:21px;
+ }
+}
 body[data-project] .detail[class*="project-"]{
  --work-reading-font:'Gill Sans','DanniProject-inter','PingFang SC',sans-serif;
  --project-font:var(--work-reading-font);
- --type-copy:15px;
- --type-project-title:18px;
- --type-subheading:16px;
- --type-meta:14px;
- --type-small:14px;
+ --type-copy:var(--reading-copy-size);
+ --type-project-title:var(--reading-section-size);
+ --type-subheading:var(--reading-subheading-size);
+ --type-meta:var(--reading-meta-size);
+ --type-small:var(--reading-meta-size);
  font:400 var(--type-copy)/1.7 var(--work-reading-font);
 }
 body[data-project] .detail[class*="project-"] :is(p,.work-prose,.bilingual-reading,.work-introduction,.original-copy,.translation-english,.work-artist-statement){
@@ -53,3 +78,32 @@ body[data-project] .detail[class*="project-"] .original-copy,
 body[data-project] .detail[class*="project-"] :is(p,li,dd,td,th,figcaption):lang(zh-CN){
  font-family:var(--font-chinese-body);font-weight:400;
 }
+
+/* All artwork headings share one display size; the artwork determines the face. */
+body[data-project] .detail[class*="project-"] :is(.work-heading,.detail-title)>h1{
+ font-size:var(--work-title-size);overflow-wrap:normal;word-break:normal;
+}
+
+/* Bamboo Curtain retains its approved title face within the shared reading system. */
+body[data-project="bamboo-curtain"] .detail.project-bamboo-curtain .work-chinese-title{
+ font-family:'Songti SC','STSong',serif;font-size:clamp(18px,1.65vw,22px);font-weight:600;letter-spacing:.12em;
+}
+
+/* Wrong Passenger keeps its source intact, with a short initial reading. */
+body[data-project="wrong-passenger"] .firmware-preview .firmware-columns{grid-template-columns:minmax(0,1fr)}
+body[data-project="wrong-passenger"] .article-code:has(.firmware-disclosure[open])>.firmware-preview{display:none}
+body[data-project="wrong-passenger"] .firmware-disclosure{margin-top:16px}
+body[data-project="wrong-passenger"] .detail.project-wrong-passenger .firmware-disclosure>summary{display:block;width:fit-content;padding:5px 9px;border:1px solid #444;cursor:pointer;color:#aaa;list-style:none;font:400 var(--control-small-size)/1.5 var(--work-reading-font)}
+body[data-project="wrong-passenger"] .firmware-disclosure>summary::-webkit-details-marker{display:none}
+body[data-project="wrong-passenger"] .firmware-disclosure>summary:hover{border-color:#aaa}
+body[data-project="wrong-passenger"] .firmware-disclosure>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+body[data-project="wrong-passenger"] .firmware-disclosure>summary span[lang]{margin-left:7px;font-family:var(--font-chinese-body);font-size:var(--control-small-size);font-weight:400}
+body[data-project="wrong-passenger"] .firmware-collapse-label{display:none}
+body[data-project="wrong-passenger"] .firmware-disclosure[open]{position:relative;margin-top:0;padding-bottom:52px}
+body[data-project="wrong-passenger"] .firmware-disclosure[open]>summary{position:absolute;bottom:0}
+body[data-project="wrong-passenger"] .firmware-disclosure[open] .firmware-expand-label{display:none}
+body[data-project="wrong-passenger"] .firmware-disclosure[open] .firmware-collapse-label{display:inline}
+
+/* Research prose follows the same English/Chinese reading faces as the work pages. */
+.paper-detail .paper-overview .bilingual-reading p,.paper-detail .paper-related{font-size:var(--reading-copy-size);line-height:1.7}
+.paper-detail .paper-overview .original-copy{font-family:var(--font-chinese-body);font-weight:400}
