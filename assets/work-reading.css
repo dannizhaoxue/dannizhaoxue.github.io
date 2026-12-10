@@ -8,6 +8,7 @@
  --reading-section-size:18px;
  --reading-subheading-size:16px;
  --reading-meta-size:14px;
+ --reading-caption-size:13px;
  --control-small-size:13px;
  --publication-title-size:18px;
  --publication-author-size:14px;
@@ -46,6 +47,10 @@ body[data-project] .detail[class*="project-"] h2{font-size:var(--type-project-ti
 body[data-project] .detail[class*="project-"] :is(h3,.tidal-concept>summary){font-size:var(--type-subheading)}
 body[data-project] .detail[class*="project-"] :is(figcaption,figcaption p,figcaption a,.reference-credit,.reference-sources,.programme-reference-source,.context-source,.document-source,.table-hint,.document-note,.translation-toggle,.translation-toggle span,.work-created,.work-credits dl,.work-credits dt,.work-credits dd,.work-identity p:last-child,table,table p,table th,table td,table caption,.next span,.back,.eyebrow,.editorial-note,.art-label){
  font-family:var(--work-reading-font);font-size:var(--type-meta);font-weight:400;font-style:normal;line-height:1.6;letter-spacing:0;
+}
+body[data-project] .detail[class*="project-"] figcaption{
+ --type-meta:var(--reading-caption-size);
+ color:#aaa;
 }
 body[data-project] .detail[class*="project-"] .work-identity p:first-child{font-size:var(--type-subheading)}
 body[data-project] .detail[class*="project-"] .translation-toggle span{margin-left:7px}
@@ -107,3 +112,21 @@ body[data-project="wrong-passenger"] .firmware-disclosure[open] .firmware-collap
 /* Research prose follows the same English/Chinese reading faces as the work pages. */
 .paper-detail .paper-overview .bilingual-reading p,.paper-detail .paper-related{font-size:var(--reading-copy-size);line-height:1.7}
 .paper-detail .paper-overview .original-copy{font-family:var(--font-chinese-body);font-weight:400}
+
+.work-story:has(#related-research) .article-figure:last-child {
+  margin-bottom: 0;
+}
+#related-research {
+  max-width: 920px;
+  margin: 16px auto 0;
+  padding-bottom: 24px;
+}
+#related-research .paper-related {
+  margin: 0;
+}
+
+.research-next { margin-top: 32px; }
+.research-next > a { flex: none; }
+.research-next > div { max-width: 65ch; text-align: right; }
+.research-next span { display: block; margin-bottom: 4px; }
+.paper-detail .research-next a { font-size: var(--type-subheading); line-height: 1.4; }

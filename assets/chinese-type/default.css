@@ -1,0 +1,14 @@
+/* Artist selected 等高体 · 中黑, 2026-12-07. Sizes remain in work-reading.css. */
+:root{
+ --font-chinese-default:'DanniChinese-eqMedium','DanniBio-Noto','PingFang SC',sans-serif;
+ --font-chinese-weight:500;
+ --font-chinese-body:var(--font-chinese-default);
+ --font-chinese:var(--font-chinese-default);
+ --bio-cn-body:'DanniChinese-eqMedium';--bio-cn-heading:'DanniChinese-eqMedium';--bio-cn-poster:'DanniChinese-eqMedium';
+ --bio-cn-weight:500;--bio-cn-heading-weight:500;--bio-cn-poster-weight:500;
+}
+body:not([data-chinese-type-preview]) :is(main:not(.chinese-type-studio):not(.bio-type-studio):not(.bio-body-studio),.site-header,footer) :is(:lang(zh-CN),.work-chinese-title,.work-native-title,.native-project-title){
+ font-family:var(--font-chinese-default)!important;
+ font-weight:var(--font-chinese-weight)!important;
+ font-synthesis:none;
+}
