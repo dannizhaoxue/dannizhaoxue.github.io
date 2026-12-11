@@ -1064,3 +1064,11 @@ body[data-project="bamboo-curtain"]{--work-title-face:'DanniBamboo-Montserrat','
 .research-project-cover img{height:auto}
 
 .biography-copy[lang="zh-CN"] .biography-latin{font-size:.92em}
+
+.cv-year { display:grid; grid-template-columns:4.5em minmax(0,1fr); gap:1em; max-width:80ch; margin:1.5em 0; }
+.cv-year h3 { font:inherit; color:#bbb; font-variant-numeric:tabular-nums; }
+.cv-year ul { list-style:none; margin:0; padding:0; }
+.cv-year li + li { margin-top:1em; }
+.cv-year strong { font-weight:600; }
+.cv-year li p { font-size:0.95em; color:#bbb; line-height:1.55; }
+@media(max-width:600px){.cv-year{grid-template-columns:1fr;gap:.5em}}
