@@ -1071,4 +1071,7 @@ body[data-project="bamboo-curtain"]{--work-title-face:'DanniBamboo-Montserrat','
 .cv-year li + li { margin-top:1em; }
 .cv-year strong { font-weight:600; }
 .cv-year li p { font-size:0.95em; color:#bbb; line-height:1.55; }
+.cv-year .cv-location { color:#7c60ff; }
+.cv-year .cv-status { font-size:.9em; color:#999; white-space:nowrap; }
+.cv-year .cv-status:lang(en) { font-style:italic; }
 @media(max-width:600px){.cv-year{grid-template-columns:1fr;gap:.5em}}
