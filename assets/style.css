@@ -1066,12 +1066,19 @@ body[data-project="bamboo-curtain"]{--work-title-face:'DanniBamboo-Montserrat','
 .biography-copy[lang="zh-CN"] .biography-latin{font-size:.92em}
 
 .cv-year { display:grid; grid-template-columns:4.5em minmax(0,1fr); gap:1em; max-width:80ch; margin:1.5em 0; }
-.cv-year h3 { font:inherit; color:#bbb; font-variant-numeric:tabular-nums; }
+.cv-year h3, .credit-group h3 { font:inherit; color:#bbb; font-variant-numeric:tabular-nums; }
 .cv-year ul { list-style:none; margin:0; padding:0; }
 .cv-year li + li { margin-top:1em; }
-.cv-year strong { font-weight:600; }
-.cv-year li p { font-size:0.95em; color:#bbb; line-height:1.55; }
+.cv-year strong, .credit-entry strong { font-weight:600; }
+.cv-year li p, .credit-entry p, .credit-entry ul { font-size:0.95em; color:#bbb; line-height:1.55; }
 .cv-year .cv-location { color:#7c60ff; }
 .cv-year .cv-status { font-size:.9em; color:#999; white-space:nowrap; }
 .cv-year .cv-status:lang(en) { font-style:italic; }
 @media(max-width:600px){.cv-year{grid-template-columns:1fr;gap:.5em}}
+
+.credit-group { display:grid; grid-template-columns:minmax(8em, 1fr) minmax(0, 3fr); gap:1.5em; max-width:85ch; margin-top:2em; }
+.credit-group h4 { font:inherit; font-size:.875em; color:#bbb; margin:1.6em 0 .6em; }
+.credit-entry + .credit-entry { margin-top:1em; }
+
+.credit-entry ul { margin:.4em 0 0; padding-inline-start:1.2em; list-style:disc; }
+@media(max-width:700px) { .credit-group { grid-template-columns:1fr; gap:.65em; } }
