@@ -398,13 +398,17 @@ body[data-project="glass-factory"]{--lime:#e6e6e2;--accent:#e6e6e2;--work-title-
 .project-glass-factory .film-action{color:#111;background:rgba(255,255,255,.94);padding:5px 10px 5px 0;font-size:15px}
 .project-glass-factory .film-link:hover .film-action{color:#111;text-decoration:underline;text-underline-offset:4px}
 .project-glass-factory .translation-toolbar{margin:0 0 20px}
-.project-glass-factory .work-story .translation-toolbar{margin:-42px 0 22px}
+.project-glass-factory{--glass-heading-gap:22px}
+.project-glass-factory .work-story{display:grid;grid-template-columns:1fr auto;align-items:end;gap:var(--glass-heading-gap) 10px}
+.project-glass-factory .work-story>h2,.project-glass-factory .work-story .translation-toolbar{margin:0}
+.project-glass-factory .work-story>.translation-block{display:contents}
+.project-glass-factory .work-story .bilingual-reading{grid-column:1/-1;min-width:0}
 .project-glass-factory .work-document-section{margin-top:0;padding:30px 0 36px;border-top:1px solid var(--line)}
-.project-glass-factory .work-document-section>h2{font-size:var(--type-project-title);line-height:1.4;margin-bottom:22px}
+.project-glass-factory .work-document-section>h2{font-size:var(--type-project-title);line-height:1.4;margin-bottom:var(--glass-heading-gap)}
 .project-glass-factory .glass-background-context{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
-.glass-background-copy{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px}
+.glass-background-copy{display:grid;gap:var(--glass-heading-gap)}
 .glass-background-copy h2{font-size:var(--type-project-title);line-height:1.4;margin:0}
-.glass-background-copy .bilingual-reading{flex:0 0 100%;min-width:0}
+.glass-background-copy .bilingual-reading{min-width:0}
 .project-glass-factory .glass-background-context:has(.translation-open){grid-template-columns:1fr}
 .project-glass-factory .glass-background-context .translation-english{max-width:none;margin:0}
 .project-glass-factory .glass-context-image{max-width:540px}
@@ -425,7 +429,7 @@ body[data-project="glass-factory"]{--lime:#e6e6e2;--accent:#e6e6e2;--work-title-
 .project-glass-factory .glass-translator-context .translation-english{max-width:78ch;margin:0}
 .art[href="projects/glass-factory.html"] img{object-fit:contain;background:#fff}
 @media(max-width:850px){.project-glass-factory .work-layout{grid-template-areas:"heading" "film" "poem" "story" "credits";grid-template-rows:auto}.project-glass-factory .glass-background-context{grid-template-columns:1fr;gap:24px}.project-glass-factory .glass-context-image{max-width:620px}.project-glass-factory .glass-poet-context{grid-template-columns:180px minmax(0,1fr);gap:28px}}
-@media(max-width:650px){.project-glass-factory .work-story .translation-toolbar{margin:0 0 18px}.project-glass-factory .glass-poet-context{grid-template-columns:1fr;gap:26px}.project-glass-factory .glass-poet-portrait{max-width:220px}.project-glass-factory .glass-poem .bilingual-reading{font-size:18px}.project-glass-factory .context-source{white-space:normal}.project-glass-factory .glass-poem-credit{font-size:13px}.project-glass-factory .film-action{font-size:13px;bottom:10px;left:10px}.project-glass-factory .film-play{width:30px;height:30px}}
+@media(max-width:650px){.project-glass-factory .glass-poet-context{grid-template-columns:1fr;gap:26px}.project-glass-factory .glass-poet-portrait{max-width:220px}.project-glass-factory .glass-poem .bilingual-reading{font-size:18px}.project-glass-factory .context-source{white-space:normal}.project-glass-factory .glass-poem-credit{font-size:13px}.project-glass-factory .film-action{font-size:13px;bottom:10px;left:10px}.project-glass-factory .film-play{width:30px;height:30px}}
 
 /* Glass Factory: the original poem and translation share equal, permanent visibility. */
 .project-glass-factory .glass-poem{grid-area:poem;min-width:0;margin-top:4px}
