@@ -78,6 +78,29 @@ body[data-project] .detail :is(.light-media img,.score-cover-link img){border-ra
  .detail.work-detail .work-layout:has(>.work-early-gallery){grid-template-areas:"heading" "film" "credits" "intro" "story" "gallery"}
 }
 
+/* Let the synopsis follow the film when detailed credits need a taller column. */
+@media(min-width:1101px){
+ .detail:is(.project-wrong-passenger,.project-vesscape) .work-layout:has(>.work-introduction){
+  grid-template-areas:"heading heading" "film credits" "intro credits" "story story";
+  grid-template-rows:auto max-content auto auto;
+ }
+ .detail:is(.project-wrong-passenger,.project-vesscape) .work-credits dl>div{padding-block:7px}
+}
+@media(min-width:851px) and (max-width:1100px){
+ .detail:is(.project-wrong-passenger,.project-vesscape,.project-bamboo-curtain,.project-weathering) .work-layout:has(>.work-introduction){
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"heading" "film" "intro" "credits" "story";
+ }
+ .detail:is(.project-glass-factory,.project-tide) .work-layout{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"heading" "film" "credits" "story";
+ }
+ .detail.project-glass-factory .work-layout:has(>.glass-poem){grid-template-areas:"heading" "film" "credits" "poem" "story"}
+ .detail:is(.project-wrong-passenger,.project-vesscape,.project-bamboo-curtain,.project-weathering,.project-glass-factory,.project-tide) .work-credits dl{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;
+ }
+}
+
 /* Chinese prose uses the artist-selected Neo XiHei throughout the work pages. */
 body[data-project] .detail[class*="project-"] .original-copy,
 body[data-project] .detail[class*="project-"] :is(p,li,dd,td,th,figcaption):lang(zh-CN){
@@ -130,3 +153,17 @@ body[data-project="wrong-passenger"] .firmware-disclosure[open] .firmware-collap
 .research-next > div { max-width: 65ch; text-align: right; }
 .research-next span { display: block; margin-bottom: 4px; }
 .paper-detail .research-next a { font-size: var(--type-subheading); line-height: 1.4; }
+
+@media(min-width:851px){
+ .weathering-columns{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:32px;
+ }
+ .weathering-columns>.article-reading-pair{grid-column:1/-1;margin:0}
+ .weathering-spread{display:grid;align-content:center;grid-template-columns:minmax(0,1fr);row-gap:16px}
+ .weathering-spread>.article-reading-pair,.weathering-spread>.article-figure{margin:0}
+ .weathering-spread:nth-child(3),.weathering-spread:nth-child(4),
+ .weathering-columns>.article-reading-pair{border-top:1px solid #393939;padding-top:24px}
+ .article-narrative.translation-open .weathering-columns .article-reading-pair{grid-template-columns:minmax(0,1fr);gap:16px}
+}
