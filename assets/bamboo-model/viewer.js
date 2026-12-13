@@ -1,6 +1,7 @@
 /* Local viewer for the unmodified original W4 overview GLB. No remote libraries. */
 'use strict';
 (() => {
+  const assetBase = document.currentScript.src;
   const canvas = document.querySelector('#model');
   // Read the shared CSS colour when drawing: a browser may start before styles settle.
   function stageBackground() {
@@ -43,7 +44,7 @@
     const poster = new Image();
     poster.className = 'model-poster';
     poster.alt = copy.poster;
-    const posterUrl = new URL('poster.webp', location.href);
+    const posterUrl = new URL('poster.webp', assetBase);
     posterUrl.search = new URL(location.href).search;
     poster.src = posterUrl.href;
     document.querySelector('.model-stage').prepend(poster);
@@ -301,7 +302,7 @@
   (async () => {
     try {
       initRenderer();
-      const response = await fetch(new URL('bamboo-curtain-original.glb', location.href));
+      const response = await fetch(new URL('bamboo-curtain-original.glb', assetBase));
       if (!response.ok) throw new Error(`Model HTTP ${response.status}`);
       readOriginalGLB(await response.arrayBuffer());
       ready = true;

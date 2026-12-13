@@ -202,8 +202,8 @@ document.querySelectorAll('main').forEach(page=>{
  let saved,savedBody;try{saved=localStorage.getItem(key);savedBody=localStorage.getItem(bodyKey)}catch{}apply(saved);applyBody(savedBody);
  document.querySelectorAll('[data-bio-apply-face]').forEach(button=>button.addEventListener('click',()=>{
   try{localStorage.removeItem(bodyKey);localStorage.setItem(key,button.dataset.bioApplyFace)}catch{}
-  location.href='about.html?language=zh';
+  location.href='about/?language=zh';
  }));
- document.querySelectorAll('[data-bio-apply-body]').forEach(button=>button.addEventListener('click',()=>{try{localStorage.removeItem(key);localStorage.setItem(bodyKey,button.dataset.bioApplyBody)}catch{}location.href='about.html?language=zh'}));
+ document.querySelectorAll('[data-bio-apply-body]').forEach(button=>button.addEventListener('click',()=>{try{localStorage.removeItem(key);localStorage.setItem(bodyKey,button.dataset.bioApplyBody)}catch{}location.href='about/?language=zh'}));
  if(new URLSearchParams(location.search).get('language')==='zh')document.querySelector('[data-bio-language="zh"]')?.click();
 })();
