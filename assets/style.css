@@ -1129,3 +1129,81 @@ body[data-project="bamboo-curtain"]{--work-title-face:'DanniBamboo-Montserrat','
 
 .cv-awards { list-style:disc; max-width:80ch; padding-inline-start:1.2em; }
 .cv-awards li + li { margin-top:.65em; }
+
+.biography-section[id^="selections-"] { container-type:inline-size; }
+.cv-year { grid-template-columns:3.2em minmax(0,1fr); max-width:96ch; }
+.cv-year li { display:grid; grid-template-columns:8.7em minmax(0,1fr); column-gap:1em; align-items:baseline; }
+.cv-year .event-date { color:#bbb; font-size:.9em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.cv-year .cv-location { display:inline-block; max-width:100%; }
+.cv-year .event-info { min-width:0; }
+@container (max-width: 650px) {
+ .cv-year { grid-template-columns:1fr; gap:.4em; }
+ .cv-year li { grid-template-columns:6.4em minmax(0,1fr); column-gap:.7em; }
+ .cv-year .event-date { white-space:normal; text-wrap:balance; font-size:.85em; }
+}
+@container (max-width: 420px) {
+ .cv-year li { grid-template-columns:1fr; gap:.1em; }
+}
+
+.cv-year h3 { font-size:1.09em; font-weight:600; color:#eee; line-height:1.5; }
+.cv-year .event-date { font-family:inherit; font-size:.87em; font-weight:400; color:#aaa; letter-spacing:.015em; font-variant-numeric:tabular-nums; }
+.cv-year { grid-template-columns:3.3em minmax(0,1fr); }
+.cv-year li { grid-template-columns:7.65em minmax(0,1fr); }
+.credit-group h4.credit-category { margin:1.4em 0 .4em; color:#f3f3f3; font-weight:600; font-size:1em; }
+.credit-group h4.credit-category:first-child { margin-top:0; }
+.credit-category ~ .credit-entry strong { font-weight:500; font-size:.95em; }
+.credit-category ~ .credit-entry + .credit-entry { margin-top:.7em; }
+.credit-category ~ .credit-entry:not(:has(ul)) { padding-left:1.2em; position:relative; }
+.credit-category ~ .credit-entry:not(:has(ul))::before { content:"•"; color:#bbb; position:absolute; left:.2em; }
+@container (max-width:650px) {
+ .cv-year { grid-template-columns:1fr; }
+ .cv-year li { grid-template-columns:6.3em minmax(0,1fr); }
+}
+@container (max-width:420px) {
+ .cv-year li { grid-template-columns:1fr; }
+}
+
+.biography-section[id^="awards-"] { container-type:inline-size; }
+.cv-awards { max-width:96ch; box-sizing:border-box; padding-inline-start:12.95em; }
+@container (max-width:650px) { .cv-awards { padding-inline-start:7em; } }
+@container (max-width:420px) { .cv-awards { padding-inline-start:1.2em; } }
+/* Shared text edge for all About / CV sections */
+.biography-copy .biography-section {
+  container-type:inline-size;
+  max-width:none;
+  --cv-inset:12.95rem;
+}
+.biography-copy .biography-section-columns,
+.biography-copy .cv-year, .biography-copy .cv-awards, .biography-copy .credit-group {
+  max-width:calc(var(--cv-inset) + 68ch);
+  box-sizing:border-box;
+}
+.biography-copy .biography-section-columns { display:block; padding-inline-start:var(--cv-inset); }
+.biography-text-column + .biography-text-column { margin-top:1em; }
+.biography-copy .cv-year { grid-template-columns:3.3rem minmax(0,1fr); column-gap:1rem; }
+.biography-copy .cv-year li { grid-template-columns:calc(var(--cv-inset) - 5.3rem) minmax(0,1fr); column-gap:1rem; }
+.biography-copy .cv-awards { padding-inline-start:var(--cv-inset); }
+.biography-copy .credit-group { grid-template-columns:calc(var(--cv-inset) - 1.5rem) minmax(0,1fr); column-gap:1.5rem; }
+.biography-copy .credit-category ~ .credit-entry:not(:has(ul)) { padding-left:0; }
+.biography-copy .credit-category ~ .credit-entry:not(:has(ul))::before { left:-1.05em; }
+.biography-copy .credit-entry ul { padding-inline-start:0; }
+@container (max-width:650px) {
+ .biography-copy .biography-section > :is(.cv-awards,.cv-year,.credit-group,.biography-section-columns) { --cv-inset:7rem; }
+ .biography-copy .cv-year,.biography-copy .credit-group { grid-template-columns:1fr; row-gap:.5em; }
+ .biography-copy .credit-group > div { padding-inline-start:var(--cv-inset); }
+ .biography-copy .cv-year li { grid-template-columns:calc(var(--cv-inset) - .7rem) minmax(0,1fr); column-gap:.7rem; }
+}
+@container (max-width:420px) {
+ .biography-copy .biography-section > :is(.cv-awards,.cv-year,.credit-group,.biography-section-columns) { --cv-inset:1.25rem; }
+ .biography-copy .cv-year li { grid-template-columns:minmax(0,1fr); padding-inline-start:var(--cv-inset); }
+}
+@media(max-width:850px){.biography-layout .biography-copy {max-width:none;}}
+
+.cv-awards.cv-papers { list-style:decimal; margin-block:1em; }
+.cv-papers li::marker { content:"[" counter(list-item) "]\2002"; font-size:.85em; color:#aaa; font-variant-numeric:tabular-nums; }
+.cv-papers li + li { margin-top:1.2em; }
+.cv-papers li a { color:#f3f3f3; font-weight:600; }
+.cv-papers li a:hover, .cv-papers li a:focus-visible { text-decoration:underline; text-underline-offset:.2em; }
+.cv-papers li p { color:#bbb; font-size:.95em; line-height:1.55; }
+.cv-papers li strong { color:#eee; font-weight:600; }
+.cv-papers li small { display:block; color:#aaa; font-size:.88em; }
