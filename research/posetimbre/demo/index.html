@@ -90,7 +90,13 @@ async function render(){
 }
 function choose(n){active=n;document.body.classList.toggle('b',!!n);[a,b].forEach((e,i)=>e.setAttribute('aria-pressed',i===n));vol.forEach((v,i)=>{let target=active?1:base.selectedIndex*2;v.gain.setTargetAtTime(+(i===target),ctx.currentTime,.006)})}
 function stop(){ticket++;running=false;src.forEach(s=>{s.onended=null;s.stop()});src=[];vol=[];$('#play').textContent='Play'}
-async function start(){stop();let id=ticket;ctx??=new AudioContext();await ctx.resume();if(id!==ticket)return;$('#play').textContent='Loading…';buffers=await(pending??=render());if(id!==ticket)return;
+async function start(){stop();let id=ticket;
+ // Request media playback for user-started Web Audio on iOS.
+ if(!ctx){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  ctx=new AudioContext();
+ }
+ await ctx.resume();if(id!==ticket)return;$('#play').textContent='Loading…';buffers=await(pending??=render());if(id!==ticket)return;
  let [,lo,hi]=parts[section];if(t>=hi-.001)t=lo;let at=ctx.currentTime+.025;origin=at-t;
  src=buffers.map((buf,i)=>{let s=ctx.createBufferSource(),v=ctx.createGain();vol.push(v);s.buffer=buf;v.gain.value=+(i===(active?1:base.selectedIndex*2));let edge=ctx.createGain(),end=at+hi-t;edge.gain.setValueAtTime(0,at);edge.gain.linearRampToValueAtTime(1,Math.min(at+.009,(end+at)/2));edge.gain.setValueAtTime(1,Math.max(end-.009,(end+at)/2));edge.gain.linearRampToValueAtTime(0,end);s.connect(v).connect(edge).connect(ctx.destination);s.start(at,t,hi-t);return s})
  src[0].onended=()=>{if(id!==ticket)return;t=hi;if(seq&&!active){t=lo;choose(1);start()}else if(!seq&&$('#loop').checked){t=lo;start()}else{stop();seq=false}}
